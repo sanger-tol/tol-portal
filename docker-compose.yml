@@ -20,6 +20,7 @@ services:
       dockerfile: Dockerfile.dev
     image: tol-portal-api
     environment:
+      - APP_NAME
       - ELASTIC_URI
       - ELASTIC_USER
       - ELASTIC_PASSWORD
@@ -43,6 +44,10 @@ services:
       - S3_ACCESS_KEY
       - S3_SECRET_KEY
       - S3_SECURE
+      - QUASAR_URL
+      - QUASAR_API_PATH
+      - QUASAR_API_DATA_PATH
+      - QUASAR_DATASPACE
     ports:
       - 8088:80
     volumes:
@@ -58,6 +63,7 @@ services:
     stdin_open: true
     environment:
       - NODE_ENV=development
+      - REACT_APP_APP_NAME=${APP_NAME}
       - REACT_APP_API_PATH=${API_PATH}
       - REACT_APP_API_DATA_PATH=${API_DATA_PATH}
       - REACT_APP_MATOMO_SITE_ID=${MATOMO_SITE_ID}

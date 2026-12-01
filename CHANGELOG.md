@@ -6,7 +6,13 @@ SPDX-License-Identifier: MIT
 
 # Changelog
 
-## [TOLP-10346](https://jira.sanger.ac.uk/browse/TOLP-10486)
+## [TOLP-10435](https://jira.sanger.ac.uk/browse/TOLP-10435)
+
+01-12-2026
+- Add new columns to web_app table
+- Allow for default roles to be assigned on first login
+
+## [TOLP-10346](https://jira.sanger.ac.uk/browse/TOLP-10346)
 
 23-11-2026
 - Update GoaT to use API v3

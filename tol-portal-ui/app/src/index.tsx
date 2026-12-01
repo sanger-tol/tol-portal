@@ -81,7 +81,7 @@ root.render(
   // is a separate route inside of <SmartApp />
   <ValidationModuleProvider module={portalValidationModule}>
     <SmartApp
-      id="tol_portal"
+      id={env.APP_NAME}
       brand={<img src={Logo} alt="ToL Portal Logo" style={{ height: 35 }} />}
       pageElements={PAGE_ELEMENTS}
       navigation={LOCAL_NAVIGATION}

@@ -102,7 +102,8 @@ def application() -> Flask:
         os.environ['DB_URI'],
         url_prefix=os.environ['API_PATH'] + '/auth',
         user_mixin_class=user_mixin,
-        role_mixin_class=role_mixin
+        role_mixin_class=role_mixin,
+        web_app_id=os.getenv('APP_NAME')
     )
     app.register_blueprint(auth_bp)
     auth_bp.register_authenticator(app)
