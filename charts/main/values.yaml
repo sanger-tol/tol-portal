@@ -100,11 +100,6 @@ tolcore:
     name: ""
     host: ""
     port: "" # specify as a string
-  elastic:
-    uri: ""
-    user: ""
-    password: ""
-    index_prefix: ""
   quasar:
     url: ""
     api_path: ""
@@ -126,11 +121,6 @@ tolcore:
       API_PATH: api.path
       API_DATA_PATH: api.data_path
       DATASPACE: api.dataspace
-      ELASTIC_URI: elastic.uri
-      ELASTIC_USER: elastic.user
-      ELASTIC_PASSWORD: elastic.password
-      ELASTIC_INDEX_PREFIX: elastic.index_prefix
-      GOOGLE_CLIENT_SECRETS: google.client_secrets_json
       PREFECT_URL: prefect.url
       PREFECT_API_PATH: prefect.api_path
       UPLOAD_S3_BUCKET: s3.bucket
@@ -140,6 +130,7 @@ tolcore:
       S3_SECURE: s3.secure
       QUASAR_URL: quasar.url
       QUASAR_API_PATH: quasar.api_path
+      QUASAR_API_DATA_PATH: quasar.api_data_path
       QUASAR_DATASPACE: quasar.dataspace
   flask:
     env: ""
@@ -163,6 +154,7 @@ tolcore:
       REACT_APP_PIPELINE_API_PATH: api.pipeline_api_path
       REACT_APP_QUASAR_URL: quasar.url
       REACT_APP_QUASAR_API_PATH: quasar.api_path
+      REACT_APP_QUASAR_API_DATA_PATH: quasar.api_data_path
       REACT_APP_QUASAR_DATASPACE: quasar.dataspace
   s3:
     uri: ""
@@ -176,8 +168,6 @@ tolcore:
     prefix: ""
   alembic:
     enabled: true
-  google:
-    client_secrets_json: ""
   prefect:
     url: https://prefect-staging.tol.sanger.ac.uk
     api_path: /api

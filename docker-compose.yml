@@ -21,15 +21,10 @@ services:
     image: tol-portal-api
     environment:
       - APP_NAME
-      - ELASTIC_URI
-      - ELASTIC_USER
-      - ELASTIC_PASSWORD
-      - ELASTIC_INDEX_PREFIX
       - DB_URI
       - API_PATH
       - API_DATA_PATH
       - DATASPACE
-      - GOOGLE_CLIENT_SECRETS
       - OIDC_CLIENT_ID
       - OIDC_CLIENT_SECRET
       - OIDC_REDIRECT_URI
