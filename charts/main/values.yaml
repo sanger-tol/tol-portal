@@ -155,7 +155,7 @@ tolcore:
     extra_env:
       REACT_APP_API_PATH: api.path
       REACT_APP_API_DATA_PATH: api.data_path
-      REACT_APP_API_DATASPACE: api.dataspace
+      REACT_APP_DATASPACE: api.dataspace
       REACT_APP_MATOMO_SITE_ID: ui.matomo_site_id
       REACT_APP_AUTH_API_DATA_PATH: api.auth_data_path
       REACT_APP_PREFECT_API_PATH: api.prefect_api_path
