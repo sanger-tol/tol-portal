@@ -108,6 +108,7 @@ tolcore:
   quasar:
     url: ""
     api_path: ""
+    api_data_path: ""
     dataspace: ""
   api:
     enabled: true
@@ -120,9 +121,11 @@ tolcore:
       failureThreshold: 6
     path: '/api/v1'
     data_path: '/data'
+    dataspace: 'local'
     extra_env:
       API_PATH: api.path
       API_DATA_PATH: api.data_path
+      DATASPACE: api.dataspace
       ELASTIC_URI: elastic.uri
       ELASTIC_USER: elastic.user
       ELASTIC_PASSWORD: elastic.password
@@ -152,15 +155,12 @@ tolcore:
     extra_env:
       REACT_APP_API_PATH: api.path
       REACT_APP_API_DATA_PATH: api.data_path
+      REACT_APP_API_DATASPACE: api.dataspace
       REACT_APP_MATOMO_SITE_ID: ui.matomo_site_id
       REACT_APP_AUTH_API_DATA_PATH: api.auth_data_path
-      REACT_APP_LOCAL_API_DATA_PATH: api.local_data_path
-      REACT_APP_ACTION_API_DATA_PATH: api.action_data_path
       REACT_APP_PREFECT_API_PATH: api.prefect_api_path
       REACT_APP_DATA_UPLOAD_API_PATH: api.data_upload_api_path
-      REACT_APP_BOARDS_API_DATA_PATH: api.boards_api_data_path
       REACT_APP_PIPELINE_API_PATH: api.pipeline_api_path
-      REACT_APP_PORTAL_DATASPACE: portal.dataspace
       REACT_APP_QUASAR_URL: quasar.url
       REACT_APP_QUASAR_API_PATH: quasar.api_path
       REACT_APP_QUASAR_DATASPACE: quasar.dataspace
@@ -188,5 +188,3 @@ tolcore:
       token: ""
       revoke: ""
       userinfo: ""
-  portal:
-    dataspace: "tol_production"

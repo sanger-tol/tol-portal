@@ -18,10 +18,7 @@ from tol.api_base import (
     system_blueprint
 )
 from tol.api_base.misc import default_ctx_getter
-from tol.board import board_blueprint
 from tol.core import (
-    DataSourceFilter,
-    DataSourceUtils,
     core_data_object
 )
 from tol.sources.prefect import prefect
@@ -34,7 +31,6 @@ from tol.status import StatusDataSource
 
 from .auth import (
     get_auth_inspector,
-    get_boards_auth_inspector,
     get_local_auth_inspector,
     get_prefect_auth_inspector
 )
@@ -124,28 +120,6 @@ def application() -> Flask:
     )
     core_data_object(sql_ds)
 
-    # Endpoints for all the data sets we are serving up
-    f = DataSourceFilter()
-    f.and_ = {
-        'publish': {'eq': {'value': True}}
-    }
-    datasource_instances = sql_ds.get_list('data_source_instance', object_filters=f)
-    for datasource_instance in datasource_instances:
-        ds = DataSourceUtils.get_datasource_by_datasource_instance(
-            datasource_instance,
-            direct=True
-        )
-        blueprint_data = data_blueprint(ds)
-        api_path = os.getenv('API_PATH') + os.getenv('API_DATA_PATH') + \
-            '/' + datasource_instance.id
-        print(f'Registering data blueprint for {datasource_instance.id} at {api_path}')
-
-        app.register_blueprint(
-            blueprint_data,
-            url_prefix=api_path,
-            name=datasource_instance.id
-        )
-
     # The system endpoints
     blueprint_system = system_blueprint()
     app.register_blueprint(blueprint_system, url_prefix=os.getenv('API_PATH') + '/system')
@@ -164,8 +138,8 @@ def application() -> Flask:
     app.register_blueprint(
         blueprint_data_local,
         name='local',
-        url_prefix=os.getenv('API_PATH') + os.getenv('API_DATA_PATH') + '/' \
-            + os.getenv('DATASPACE', 'local'),
+        url_prefix=os.getenv('API_PATH') + os.getenv('API_DATA_PATH') + '/'
+        + os.getenv('DATASPACE', 'local'),
     )
 
     # status board
@@ -195,21 +169,6 @@ def application() -> Flask:
     )
     app.register_blueprint(blueprint_prefect_data, name='pds',
                            url_prefix=os.getenv('API_PATH') + '/prefect')
-
-    # dashboards
-    boards_bp = board_blueprint(sql_ds)
-    app.register_blueprint(
-        boards_bp,
-        name='custom_boards',
-        url_prefix=os.environ['API_PATH'] + '/boards'
-    )
-    blueprint_board_data = data_blueprint(sql_ds,
-                                          auth_inspector=get_boards_auth_inspector())
-    app.register_blueprint(
-        blueprint_board_data,
-        name='boards',
-        url_prefix=os.getenv('API_PATH') + '/boards'
-    )
 
     # pipeline / validation
     pipeline_bp = pipeline_steps_blueprint(
