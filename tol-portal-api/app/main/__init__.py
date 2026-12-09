@@ -164,7 +164,8 @@ def application() -> Flask:
     app.register_blueprint(
         blueprint_data_local,
         name='local',
-        url_prefix=os.getenv('API_PATH') + '/local',
+        url_prefix=os.getenv('API_PATH') + os.getenv('API_DATA_PATH') + '/' \
+            + os.getenv('DATASPACE', 'local'),
     )
 
     # status board

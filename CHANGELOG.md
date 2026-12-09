@@ -6,6 +6,12 @@ SPDX-License-Identifier: MIT
 
 # Changelog
 
+## [TOLP-10451](https://jira.sanger.ac.uk/browse/TOLP-10451)
+
+09-12-2026
+- added .env.dev.template
+- Moved local dataspace to /api/v1/data/local to fit in with new structure
+
 ## [TOLP-10435](https://jira.sanger.ac.uk/browse/TOLP-10435)
 
 01-12-2026
