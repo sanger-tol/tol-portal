@@ -4,7 +4,6 @@
 
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import viteTsconfigPaths from "vite-tsconfig-paths";
 import fs from "fs";
 import path from 'path';
 
@@ -25,8 +24,9 @@ const httpsConfig =
 const IS_TOLUI_LOCAL = process.env.LOCAL_TOLUI === 'true';
 
 export default defineConfig({
-  plugins: [react(), viteTsconfigPaths()],
+  plugins: [react()],
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: {
       '@tol/tol-ui': IS_TOLUI_LOCAL
         ? path.resolve(__dirname, 'src/tol-ui/src')

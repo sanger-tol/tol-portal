@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
 ## [TOLP-10011](https://jira.sanger.ac.uk/browse/TOLP-10011)
 
 17-12-2026
-- `tol-ui 7.0.0` and `tol-sdk 5.0.0`
+- `tol-ui 7.0.1` and `tol-sdk 5.0.0`
 
 ## [TOLP-10451](https://jira.sanger.ac.uk/browse/TOLP-10451)
 
